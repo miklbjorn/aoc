@@ -1,0 +1,34 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "AoC: setup today",
+            "type": "shell",
+            "command": "uv run python setup.py",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "AoC: setup specific day",
+            "type": "shell",
+            "command": "uv run python setup.py -y ${input:year} -d ${input:day}",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "AoC: run current file (uv)",
+            "type": "shell",
+            "command": "uv run --project \"${workspaceFolder}\" python \"${file}\"",
+            "options": {
+                "cwd": "${fileDirname}",
+                "env": { "PYTHONPATH": "${workspaceFolder}" }
+            },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        { "id": "year", "type": "promptString", "description": "Year", "default": "2026" },
+        { "id": "day", "type": "promptString", "description": "Day" }
+    ]
+}
