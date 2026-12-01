@@ -45,8 +45,8 @@ sorted_vals = sorted([(k, v) for k,v in counts.items()], key=lambda x: x[1])
 
 # part 1: most common items
 p = [k for (k, v) in sorted_vals[-3:]]
-print(math.prod(p))
+u.print_copy(math.prod(p))
 
 # part 2: least common items
 p = [k for (k, v) in sorted_vals[:3]]
-print(math.prod(p))
+u.print_copy(math.prod(p))
