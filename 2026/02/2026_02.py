@@ -1,7 +1,7 @@
 import utils as u
 from collections import defaultdict
 
-run_on_test = False
+run_on_test = Falsep
 input_file = "input"
 
 if run_on_test:
